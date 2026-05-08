@@ -1,0 +1,170 @@
+@import "tailwindcss";
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF8C3A;
+  --saffron-dark: #D45500;
+  --green: #1A6B2F;
+  --green-light: #2D9E4A;
+  --cream: #FFF8F0;
+  --dark: #1A0A00;
+  --text-dark: #2C1500;
+  --text-muted: #7A5C40;
+  --gold: #D4A017;
+}
+
+* { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-fadeUp    { animation: fadeUp  0.8s ease forwards; }
+.animate-fadeIn    { animation: fadeIn  0.6s ease forwards; }
+.animate-float     { animation: float   3s ease-in-out infinite; }
+.animate-marquee   { animation: marquee 22s linear infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--saffron), var(--gold), var(--saffron-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.menu-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.menu-card:hover {
+  transform: translateY(-8px) rotate(0.5deg);
+  box-shadow: 0 20px 60px rgba(255,107,0,0.18);
+}
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--saffron);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.spice-pattern {
+  background-image: radial-gradient(circle, rgba(255,107,0,0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--saffron), var(--saffron-dark));
+  color: white;
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(255,107,0,0.4);
+}
+
+.btn-outline {
+  border: 2px solid var(--saffron);
+  color: var(--saffron);
+  padding: 12px 30px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  background: transparent;
+  cursor: pointer;
+  display: inline-block;
+}
+.btn-outline:hover {
+  background: var(--saffron);
+  color: white;
+  transform: translateY(-2px);
+}
+
+input, textarea {
+  background: white;
+  border: 1.5px solid #E8D5C0;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  outline: none;
+}
+input:focus, textarea:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 3px rgba(255,107,0,0.1);
+}
+
+.badge {
+  background: var(--saffron);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.badge-green { background: var(--green); }
